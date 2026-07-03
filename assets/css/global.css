@@ -108,6 +108,10 @@ section {
   color: #ffffff !important;
 }
 
+[data-theme="light"] .hero-buttons .btn-secondary {
+  color: #ffffff !important;
+}
+
 /* Mobile Logo Size Adjustment */
 @media (max-width: 768px) {
   .logo, .auth-logo {
@@ -146,6 +150,36 @@ section {
   .social-icons {
     justify-content: center;
   }
+  .footer-col .footer-links li {
+    justify-content: center !important;
+  }
 }
 
+/* Force brand colors on icons globally */
+.node-icon {
+  filter: grayscale(1) sepia(1) hue-rotate(-15deg) saturate(5) !important;
+}
 
+/* Remove glow/shadow effects in light mode and fix black backgrounds, keeping brand colors */
+[data-theme="light"] .node-icon,
+[data-theme="light"] .holo-icon {
+  filter: grayscale(1) sepia(1) hue-rotate(-15deg) saturate(5) invert(1) hue-rotate(180deg) !important;
+  mix-blend-mode: multiply !important;
+}
+
+[data-theme="light"] img[style*="drop-shadow"],
+[data-theme="light"] svg[style*="drop-shadow"] {
+  filter: none !important;
+}
+[data-theme="light"] .orbit-node h3,
+[data-theme="light"] .orbit-node p,
+[data-theme="light"] .orbit-center-glow h2,
+[data-theme="light"] .orbit-center-glow p,
+[data-theme="light"] .holo-title,
+[data-theme="light"] .holo-badge {
+  text-shadow: none !important;
+}
+
+[data-theme="light"] .orbit-center-glow {
+  background: none !important;
+}
